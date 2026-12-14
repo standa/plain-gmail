@@ -1,0 +1,217 @@
+/* Plain for Gmail — hides clutter, keeps Gmail's own theme colours and behaviour.
+   Class names like .zA / .aeN are Gmail's (obfuscated but long-lived). */
+
+:root {
+  --pg-col: min(920px, calc(100vw - 240px));
+  --pg-bg: #fff;
+}
+
+/* ───────── Top bar: menu · [select reload more] search [older] · account ───────── */
+
+#gb {
+  visibility: hidden;
+  background: transparent !important;
+}
+#gb [data-pg="menu"],
+#gb [data-pg="account"],
+#gb form[role="search"],
+#gb iframe[name="account"] /* the account-switcher popup lives inside the header */ {
+  visibility: visible;
+}
+#gb form[role="search"] {
+  position: fixed !important;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(480px, calc(var(--pg-col) - 320px)) !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+/* While mail is selected the bulk-action buttons take the search bar's place. */
+html[data-pg-view="list"]:has(tr.zA.x7) #gb form[role="search"] {
+  visibility: hidden;
+}
+
+/* Gmail's list toolbar, lifted into the top bar and aligned with the column. */
+html[data-pg-view="list"] .G-atb[gh="tm"] {
+  position: fixed !important;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+  width: var(--pg-col) !important;
+  height: 48px;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 987;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+html[data-pg-view="list"] .G-atb[gh="tm"] > * {
+  pointer-events: auto;
+}
+/* Pager: keep only the usable arrow(s). */
+.G-atb .amH,
+.G-atb .aBS,
+.G-atb .amD[aria-disabled="true"] {
+  display: none !important;
+}
+
+/* ───────── Left: app rail gone, folders slide out from the menu icon ───────── */
+
+.aeN {
+  display: none !important;
+}
+.aqn {
+  position: fixed !important;
+  top: 64px;
+  left: 0;
+  bottom: 0;
+  width: 256px !important;
+  z-index: 985;
+  visibility: hidden;
+  background: var(--pg-bg) !important;
+}
+html[data-pg-nav="open"] .aqn {
+  visibility: visible;
+  box-shadow: 4px 0 16px rgb(0 0 0 / 0.25);
+}
+/* Gmail fades and shifts this wrapper while the menu is collapsed; that would
+   also hide the floating compose button and break its fixed positioning. */
+.aqn .aBO {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-pg-nav="open"] .aqn .at9 {
+  padding-top: 12px;
+}
+/* Compose stays reachable as a floating button. */
+.aqn .aic {
+  visibility: visible;
+  position: fixed !important;
+  left: auto !important;
+  top: auto !important;
+  right: 28px;
+  bottom: 28px;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 986;
+}
+
+/* ───────── Right: side panel (Calendar, Keep, Tasks…) ───────── */
+
+.bAw,
+.aUx,
+.brC-dA-I-Jw {
+  display: none !important;
+}
+
+/* ───────── One centered column ───────── */
+
+.aeF {
+  max-width: var(--pg-col);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.aeG {
+  display: none !important; /* storage / terms footer */
+}
+.bkK > .nH,
+.AO,
+.aeF {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* Opened email: its toolbar lines up with the column too. */
+.G-atb[gh="tm"] {
+  max-width: var(--pg-col);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: transparent !important;
+}
+html[data-pg-view="list"] table.zt {
+  padding-bottom: 96px;
+}
+
+/* ───────── Rows: icon · sender · subject · date · star ───────── */
+
+tr.zA {
+  align-items: center;
+  box-sizing: border-box;
+  height: 44px !important;
+  padding: 0 !important;
+  border-radius: 10px;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+tr.zA > td {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+tr.zA:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+tr.zA.x7 {
+  background: color-mix(in srgb, currentColor 14%, transparent) !important;
+}
+
+td.apU {
+  order: 2 !important; /* star goes last */
+}
+td.yf,
+td.a4W .brd,
+td.a4W .yi {
+  display: none !important; /* attachment icon, attachment chips, label chips */
+}
+
+/* Sender icon; swaps to Gmail's checkbox on hover or when selected. */
+td.oZ-x3 {
+  position: relative;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+}
+td.oZ-x3::before {
+  /* Gmail uses this pseudo-element for its drag handle, hence the !importants. */
+  content: attr(data-pg-i) !important;
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50%;
+  background: hsl(var(--pg-h, 210) 42% 46%) !important;
+  color: #fff !important;
+  font: 500 13px/28px "Google Sans", Roboto, Arial, sans-serif !important;
+  text-align: center;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none;
+}
+tr.zA:hover td.oZ-x3::before,
+tr.zA.x7 td.oZ-x3::before {
+  display: none !important;
+}
+tr.zA:not(:hover):not(.x7) td.oZ-x3 > * {
+  opacity: 0;
+}
+
+/* Today / Yesterday / Older headings (attribute set by content.js). */
+tr.zA[data-pg-group] {
+  margin-top: 52px;
+}
+tr.zA[data-pg-group]::before {
+  content: attr(data-pg-group);
+  position: absolute;
+  left: 14px;
+  top: -30px;
+  font: 600 11px/16px "Google Sans", Roboto, Arial, sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  pointer-events: none;
+}
